@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoreo - Laboratorio B107</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Panel de Monitoreo — <span id="puesto">B107</span></h1>
+    </div>
+    <div class="controles">
+      <label for="selector-hora" class="label-control">Consultar hora:</label>
+      <select id="selector-hora">
+        <option value="live">Tiempo real (Último)</option>
+      </select>
+      <button id="btn-volver-vivo" class="btn-vivo">Volver a En vivo</button>
+      <button id="btn-exportar-csv" class="btn-exportar">Exportar CSV</button>
+      <span id="estado-conexion" class="badge">Conectando...</span>
+    </div>
+  </header>
+
+  <div id="banner-alerta" class="banner-alerta"></div>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-title">Temperatura Ambiente</div>
+      <div class="card-value"><span id="temp">--</span> <span class="unit">°C</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Humedad Relativa</div>
+      <div class="card-value"><span id="hum">--</span> <span class="unit">%</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Estado del Puesto</div>
+      <div class="card-value" id="ocup">--</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Consumo Eléctrico</div>
+      <div class="card-value"><span id="cons">--</span> <span class="unit">W</span></div>
+    </div>
+  </section>
+
+  <section class="chart-box">
+    <canvas id="graficaConsumo"></canvas>
+  </section>
+
+  <section class="table-box">
+    <div class="card-title tabla-titulo">Historial Reciente (SQLite)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Hora</th>
+          <th>Puesto</th>
+          <th>Temperatura</th>
+          <th>Humedad</th>
+          <th>Ocupación</th>
+          <th>Consumo</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-historial"></tbody>
+    </table>
+  </section>
+
+  <footer>Última actualización: <span id="hora">--:--:--</span></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

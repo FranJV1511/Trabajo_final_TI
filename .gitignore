@@ -1,0 +1,4 @@
+Servidor/node_modules/
+sketch_dec5a/build/
+__pycache__/
+*.db-journal
